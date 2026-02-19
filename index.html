@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تعلّم - دورات تدريبية احترافية</title>
+    
+    <!-- Bootstrap RTL -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #06d6a0;
+            --dark: #1a1a2e;
+            --light-bg: #f8f9ff;
+        }
+
+        * {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            background: transparent !important;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.08);
+            padding: 10px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary) !important;
+        }
+
+        .navbar-brand i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #333 !important;
+            margin: 0 8px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav-login {
+            border: 2px solid var(--primary);
+            color: var(--primary) !important;
+            border-radius: 50px;
+            padding: 6px 24px !important;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-nav-login:hover {
+            background: var(--primary);
+            color: #fff !important;
+        }
+
+        .btn-nav-register {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff !important;
+            border-radius: 50px;
+            padding: 8px 28px !important;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-nav-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ecff 50%, #f0e6ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(67,97,238,0.1) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(114,9,183,0.08) 0%, transparent 70%);
+            bottom: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.4);
+            color: #fff;
+        }
+
+        .btn-hero-secondary {
+            background: #fff;
+            color: var(--dark);
+            border: 2px solid #e0e0e0;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: #999;
+            margin: 0;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image .main-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(67, 97, 238, 0.2);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            right: -30px;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            left: -30px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .feature-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            background: #fff;
+            border-color: rgba(67, 97, 238, 0.15);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(67, 97, 238, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+
+        .feature-icon.blue {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .feature-icon.purple {
+            background: rgba(114, 9, 183, 0.1);
+            color: var(--secondary);
+        }
+
+        .feature-icon.pink {
+            background: rgba(247, 37, 133, 0.1);
+            color: var(--accent);
+        }
+
+        .feature-icon.green {
+            background: rgba(6, 214, 160, 0.1);
+            color: var(--success);
+        }
+
+        .feature-card h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #888;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ===== COURSES ===== */
+        .courses {
+            padding: 100px 0;
+            background: var(--light-bg);
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .course-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .course-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-body {
+            padding: 25px;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .course-meta span {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .course-meta i {
+            color: var(--primary);
+            margin-left: 5px;
+        }
+
+        .course-body h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .course-body p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .course-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .course-price small {
+            font-size: 0.8rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .btn-enroll {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-enroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+            color: #fff;
+        }
+
+        /* ===== INSTRUCTOR ===== */
+        .instructor {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .instructor-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--light-bg);
+            box-shadow: 0 20px 50px rgba(67, 97, 238, 0.15);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: #fff;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card .stars {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-author h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .testimonial-author small {
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            padding: 100px 0;
+            background: var(--light-bg);
+        }
+
+        .price-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .price-card.featured::before {
+            content: 'الأكثر طلباً';
+            position: absolute;
+            top: 20px;
+            left: -35px;
+            background: var(--accent);
+            color: #fff;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .price-amount small {
+            font-size: 1rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .btn-cta {
+            background: #fff;
+            color: var(--primary);
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: var(--primary);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            padding: 60px 0 30px;
+        }
+
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { gap: 20px; }
+            .stat-item h3 { font-size: 1.3rem; }
+            .hero-buttons { justify-content: center; }
+            .price-card.featured { transform: scale(1); }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+
+        /* ===== SCROLL TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            border: none;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap"></i>
+                تَعَلَّم
+            </a>
+            <button class="navbar-toggler" type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">الدورات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">المميزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">الأسعار</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="#" class="nav-link btn-nav-login">
+                        تسجيل دخول
+                    </a>
+                    <a href="#" class="nav-link btn-nav-register">
+                        سجّل الآن مجاناً
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-badge">
+                        <i class="fas fa-fire"></i>
+                        أكثر من 500+ طالب مسجّل
+                    </div>
+                    <h1>
+                        تعلّم مهارات جديدة
+                        <br>
+                        <span>وطوّر مستقبلك المهني</span>
+                    </h1>
+                    <p>
+                        دورات تدريبية احترافية بأسلوب بسيط وسهل،
+                        مع شهادات معتمدة ودعم فني متواصل.
+                        ابدأ رحلة التعلّم الآن!
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#courses" class="btn-hero-primary">
+                            <i class="fas fa-rocket"></i>
+                            ابدأ التعلّم الآن
+                        </a>
+                        <a href="#" class="btn-hero-secondary">
+                            <i class="fas fa-play-circle"></i>
+                            شاهد الفيديو التعريفي
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>طالب مسجّل</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>درس تعليمي</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>4.9</h3>
+                            <p>تقييم الطلاب</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" 
+                             class="main-img" alt="تعلم أونلاين">
+                        
+                        <!-- Floating Cards -->
+                        <div class="floating-card floating-card-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-check-circle text-success fa-lg"></i>
+                                <div>
+                                    <small class="text-muted d-block">تم إكمال</small>
+                                    <strong style="font-size: 0.9rem;">85% من الدورة</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-card floating-card-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-star text-warning fa-lg"></i>
+                                <div>
+                                    <small class="text-muted d-block">التقييم</small>
+                                    <strong style="font-size: 0.9rem;">4.9/5 ⭐</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>لماذا تختار منصتنا؟</h2>
+                <p>نقدم لك تجربة تعليمية فريدة ومميزة</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon blue">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h5>دروس مصوّرة HD</h5>
+                        <p>فيديوهات عالية الجودة بشرح واضح ومبسط</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon purple">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h5>شهادة معتمدة</h5>
+                        <p>احصل على شهادة إتمام بعد إنهاء الدورة</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon pink">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5>دعم فني متواصل</h5>
+                        <p>فريق دعم جاهز للإجابة على استفساراتك</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="feature-icon green">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <h5>وصول مدى الحياة</h5>
+                        <p>ادخل للمحتوى في أي وقت بدون قيود</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COURSES ===== -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>الدورات المتاحة</h2>
+                <p>اختر الدورة المناسبة وابدأ رحلة التعلّم</p>
+            </div>
+            <div class="row g-4">
+                <!-- Course 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="course-card">
+                        <div class="course-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500" 
+                                 alt="دورة البرمجة">
+                            <span class="course-badge">
+                                <i class="fas fa-fire me-1"></i> الأكثر مبيعاً
+                            </span>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 20 ساعة</span>
+                                <span><i class="fas fa-book"></i> 45 درس</span>
+                                <span><i class="fas fa-user"></i> 320 طالب</span>
+                            </div>
+                            <h5>دورة تطوير المواقع الشاملة</h5>
+                            <p>تعلم بناء مواقع احترافية من الصفر باستخدام أحدث التقنيات</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                199 <small>ر.س</small>
+                            </div>
+                            <a href="#" class="btn-enroll">
+                                سجّل الآن
+                                <i class="fas fa-arrow-left ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="course-card">
+                        <div class="course-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" 
+                                 alt="دورة التسويق">
+                            <span class="course-badge">جديد</span>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 15 ساعة</span>
+                                <span><i class="fas fa-book"></i> 30 درس</span>
+                                <span><i class="fas fa-user"></i> 180 طالب</span>
+                            </div>
+                            <h5>التسويق الرقمي الاحترافي</h5>
+                            <p>أتقن استراتيجيات التسويق الرقمي وزد مبيعاتك</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                149 <small>ر.س</small>
+                            </div>
+                            <a href="#" class="btn-enroll">
+                                سجّل الآن
+                                <i class="fas fa-arrow-left ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="course-card">
+                        <div class="course-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" 
+                                 alt="دورة التصميم">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 12 ساعة</span>
+                                <span><i class="fas fa-book"></i> 25 درس</span>
+                                <span><i class="fas fa-user"></i> 250 طالب</span>
+                            </div>
+                            <h5>تصميم واجهات المستخدم UI/UX</h5>
+                            <p>تعلم أساسيات وأسرار تصميم واجهات جذابة</p>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-price">
+                                179 <small>ر.س</small>
+                            </div>
+                            <a href="#" class="btn-enroll">
+                                سجّل الآن
+                                <i class="fas fa-arrow-left ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 style="color:#fff;">ماذا يقول طلابنا؟</h2>
+                <p style="color:rgba(255,255,255,0.6);">آراء حقيقية من طلابنا</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"دورة ممتازة جداً! الشرح واضح ومبسط والمحتوى غني بالمعلومات. أنصح بها بشدة لكل مبتدئ."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                            <div>
+                                <h6>أحمد العتيبي</h6>
+                                <small>مطور ويب</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"من أفضل الدورات العربية اللي درستها. المدرب محترف والمحتوى محدّث. شكراً لكم!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                            <div>
+                                <h6>سارة القحطاني</h6>
+                                <small>مصممة UI/UX</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"استفدت كثير من الدورة وقدرت أطبق اللي تعلمته في مشاريع حقيقية. المنصة سهلة الاستخدام."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="">
+                            <div>
+                                <h6>محمد الدوسري</h6>
+                                <small>مسوّق رقمي</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>خطط الأسعار</h2>
+                <p>اختر الخطة المناسبة لك</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="price-card">
+                        <h5 class="text-muted mb-3">الخطة الأساسية</h5>
+                        <div class="price-amount mb-2">
+                            99 <small>ر.س</small>
+                        </div>
+                        <p class="text-muted mb-4">مناسبة للمبتدئين</p>
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                الوصول للدورة الأساسية
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                شهادة إتمام
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                وصول لمدة 6 أشهر
+                            </li>
+                            <li class="mb-3 text-muted">
+                                <i class="fas fa-times me-2"></i>
+                                المشاريع التطبيقية
+                            </li>
+                            <li class="mb-3 text-muted">
+                                <i class="fas fa-times me-2"></i>
+                                دعم فني خاص
+                            </li>
+                        </ul>
+                        <a href="#" class="btn btn-outline-primary w-100 py-2"
+                           style="border-radius:50px; font-weight:600;">
+                            اشترك الآن
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="price-card featured">
+                        <h5 class="text-primary mb-3">الخطة الاحترافية</h5>
+                        <div class="price-amount mb-2">
+                            199 <small>ر.س</small>
+                        </div>
+                        <p class="text-muted mb-4">الأفضل قيمة</p>
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                كل محتوى الخطة الأساسية
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                المشاريع التطبيقية
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                وصول مدى الحياة
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                دعم فني خاص
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                تحديثات مجانية
+                            </li>
+                        </ul>
+                        <a href="#" class="btn-enroll w-100 d-block text-center py-2">
+                            اشترك الآن
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="price-card">
+                        <h5 class="text-muted mb-3">خطة المؤسسات</h5>
+                        <div class="price-amount mb-2">
+                            499 <small>ر.س</small>
+                        </div>
+                        <p class="text-muted mb-4">للفرق والشركات</p>
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                كل محتوى الخطة الاحترافية
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                حتى 10 مستخدمين
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                لوحة تحكم للمؤسسة
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                تقارير تفصيلية
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                دعم أولوية VIP
+                            </li>
+                        </ul>
+                        <a href="#" class="btn btn-outline-primary w-100 py-2"
+                           style="border-radius:50px; font-weight:600;">
+                            تواصل معنا
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta">
+        <div class="container" data-aos="zoom-in">
+            <h2 class="mb-3">جاهز تبدأ رحلة التعلّم؟</h2>
+            <p class="mb-4" style="font-size:1.2rem; opacity:0.9;">
+                سجّل الآن واحصل على خصم 30% لفترة محدودة!
+            </p>
+            <a href="#" class="btn-cta">
+                <i class="fas fa-rocket"></i>
+                ابدأ الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>
+                        <i class="fas fa-graduation-cap me-2"
+                           style="color:var(--primary)"></i>
+                        منصة تَعَلَّم
+                    </h5>
+                    <p>منصة تعليمية عربية تقدم دورات احترافية بأسلوب بسيط وسهل لمساعدتك في تطوير مهاراتك.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">الرئيسية</a></li>
+                        <li class="mb-2"><a href="#">الدورات</a></li>
+                        <li class="mb-2"><a href="#">المدرب</a></li>
+                        <li class="mb-2"><a href="#">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>الدعم</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">الأسئلة الشائعة</a></li>
+                        <li class="mb-2"><a href="#">سياسة الخصوصية</a></li>
+                        <li class="mb-2"><a href="#">شروط الاستخدام</a></li>
+                        <li class="mb-2"><a href="#">سياسة الاسترجاع</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>تواصل معنا</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-envelope me-2"
+                               style="color:var(--primary)"></i>
+                            info@ta3alam.com
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-phone me-2"
+                               style="color:var(--primary)"></i>
+                            +966 50 XXX XXXX
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"
+                               style="color:var(--primary)"></i>
+                            المملكة العربية السعودية
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.1); margin:30px 0 20px;">
+            <div class="text-center">
+                <p class="mb-0" style="font-size:0.9rem;">
+                    جميع الحقوق محفوظة © 2025 منصة تَعَلَّم
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll top button
+            const scrollBtn = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+
+        // Scroll to top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            document.querySelectorAll('.stat-item h3').forEach(counter => {
+                const target = parseInt(counter.innerText);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.innerText = counter.dataset.suffix 
+                            ? target + counter.dataset.suffix 
+                            : target + '+';
+                        clearInterval(timer);
+                    } else {
+                        counter.innerText = Math.ceil(current);
+                    }
+                }, 30);
+            });
+        }
+
+        // Trigger counter animation when hero is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        observer.observe(document.querySelector('.hero-stats'));
+    </script>
+</body>
+</html>
